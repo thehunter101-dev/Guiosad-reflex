@@ -13,7 +13,7 @@ from .pages import (
 )
 from .state import AuthState, CalibrationState, CatalogState, DashboardState, EvaluationState
 
-app = rx.App()
+app = rx.App(stylesheets=["/guios.css"], style={"font_family": "\"DM Sans\", ui-sans-serif, system-ui, sans-serif"})
 app.add_page(login_page, route="/login", title=f"{APP_TITLE} · Iniciar sesión",
              on_load=AuthState.redirect_if_logged)
 app.add_page(register_page, route="/registro", title=f"{APP_TITLE} · Registro",

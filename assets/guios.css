@@ -1,0 +1,654 @@
+/* GUIOS — FLOSS Decision Intelligence: tokens del design system (stitch_figma_website_clone). */
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&display=swap");
+
+:root,
+.light,
+.light-theme {
+  --g-brand-navy: #0f2764;
+  --g-brand-navy-deep: #081740;
+  --g-on-navy: #ffffff;
+  --g-on-navy-muted: #cbd5e1;
+
+  --g-primary: #0044bc;
+  --g-primary-c: #1d5ce5;
+  --g-on-primary: #ffffff;
+  --g-secondary: #4b5c94;
+  --g-secondary-c: #eff4ff;
+  --g-on-secondary-c: #1e3a8a;
+
+  --g-error: #bf0715;
+  --g-error-c: #ffdad6;
+  --g-on-error-c: #93000b;
+  --g-success: #15803d;
+  --g-success-c: #dcfce7;
+  --g-on-success-c: #166534;
+  --g-warning-c: #fefce8;
+  --g-on-warning-c: #854d0e;
+
+  --g-surface: #f4f6fa;
+  --g-card: #ffffff;
+  --g-surface-low: #f8fafc;
+  --g-surface-c: #eff4ff;
+  --g-surface-high: #e2e8f0;
+  --g-on-surface: #0f172a;
+  --g-on-variant: #475569;
+  --g-outline: #94a3b8;
+  --g-outline-variant: #e2e8f0;
+
+  --g-shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --g-shadow-float: 0 12px 36px -8px rgba(15, 23, 42, 0.08);
+  --g-shadow-cta: 0 6px 18px -4px rgba(29, 92, 229, 0.35);
+}
+
+.dark,
+.dark-theme {
+  --g-primary: #b4c5ff;
+  --g-primary-c: #1d5ce5;
+  --g-on-primary: #e1e5ff;
+  --g-secondary: #b5c4ff;
+  --g-secondary-c: #32447b;
+  --g-on-secondary-c: #dbe1ff;
+
+  --g-error: #ffb4ab;
+  --g-error-c: #93000b;
+  --g-on-error-c: #ffdad6;
+  --g-success: #4ade80;
+  --g-success-c: #14532d;
+  --g-on-success-c: #dcfce7;
+  --g-warning-c: #422006;
+  --g-on-warning-c: #fde68a;
+
+  --g-surface: #031427;
+  --g-card: #0b1c30;
+  --g-surface-low: #102034;
+  --g-surface-c: #102034;
+  --g-surface-high: #1b2b3f;
+  --g-on-surface: #d3e4fe;
+  --g-on-variant: #94a3b8;
+  --g-outline: #64748b;
+  --g-outline-variant: #1e293b;
+
+  --g-shadow-float: 0 12px 36px -8px rgba(0, 0, 0, 0.5);
+}
+
+/* --- Radix Themes alineado al sistema ------------------------------------ */
+.radix-themes {
+  --default-font-family: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --heading-font-family: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-background: var(--g-surface);
+  --color-panel-solid: var(--g-card);
+  --radius-factor: 1.25;
+}
+
+.radix-themes {
+  --accent-9: #1d5ce5;
+  --accent-10: #0044bc;
+  --focus-8: #1d5ce5;
+}
+html:not(.dark) .radix-themes:not(.dark-theme) {
+  --accent-11: #0044bc;
+  --accent-12: #1e3a8a;
+  --accent-a3: rgba(29, 92, 229, 0.09);
+  --accent-a4: rgba(29, 92, 229, 0.14);
+  --accent-3: #eff4ff;
+  --accent-4: #e1e9ff;
+  --focus-8: #1d5ce5;
+}
+
+body {
+  background: var(--g-surface);
+  color: var(--g-on-surface);
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  transition-timing-function: ease-out;
+}
+
+/* --- Tipografía ----------------------------------------------------------- */
+.g-eyebrow {
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0.75px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--g-primary);
+}
+.g-eyebrow-muted {
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0.75px;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: var(--g-on-variant);
+}
+.g-display {
+  font-size: 36px;
+  line-height: 44px;
+  letter-spacing: -0.75px;
+  font-weight: 600;
+  text-wrap: balance;
+}
+.g-headline {
+  font-size: 24px;
+  line-height: 32px;
+  letter-spacing: -0.25px;
+  font-weight: 700;
+  color: var(--g-on-surface);
+}
+.g-title-lg {
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 700;
+  color: var(--g-on-surface);
+}
+.g-title-md {
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 600;
+  color: var(--g-on-surface);
+}
+.g-body {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--g-on-surface);
+}
+.g-body-sm {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--g-on-variant);
+}
+.g-label {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--g-on-surface);
+}
+.g-metric {
+  font-size: 26px;
+  line-height: 32px;
+  letter-spacing: -0.25px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.g-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Superficies ---------------------------------------------------------- */
+.g-card {
+  background: var(--g-card);
+  border: 1px solid var(--g-outline-variant);
+  border-radius: 16px;
+  box-shadow: var(--g-shadow-card);
+}
+.g-card-float {
+  background: var(--g-card);
+  border: 1px solid var(--g-outline-variant);
+  border-radius: 16px;
+  box-shadow: var(--g-shadow-float);
+}
+.g-card-pad {
+  padding: 24px;
+}
+.g-tip {
+  background: color-mix(in srgb, var(--g-secondary-c) 60%, transparent);
+  border: 1px solid var(--g-outline-variant);
+  border-radius: 16px;
+  padding: 16px;
+}
+.g-icon-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background: var(--g-secondary-c);
+  color: var(--g-primary-c);
+}
+.g-navy {
+  background: linear-gradient(135deg, var(--g-brand-navy), var(--g-brand-navy-deep));
+  color: var(--g-on-navy);
+}
+.g-navy-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: var(--g-on-navy-muted);
+}
+
+/* --- Cabecera de la aplicación ------------------------------------------- */
+.g-appbar {
+  background: var(--g-card);
+  border-bottom: 1px solid var(--g-outline-variant);
+  padding: 16px 32px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+@media (max-width: 640px) {
+  .g-appbar {
+    padding: 12px 16px;
+  }
+}
+.g-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--g-on-variant) !important;
+  text-decoration: none !important;
+  transition: background-color 150ms, color 150ms;
+}
+.g-nav-link:hover {
+  background: var(--g-surface-low);
+  color: var(--g-on-surface) !important;
+}
+.g-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  background: var(--g-secondary-c);
+  color: var(--g-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+  flex-shrink: 0;
+  text-transform: uppercase;
+}
+.g-user-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 12px;
+  font-family: inherit;
+  transition: background-color 150ms;
+}
+.g-user-trigger:hover {
+  background: var(--g-surface-low);
+}
+
+.g-main {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 32px;
+}
+@media (max-width: 640px) {
+  .g-main {
+    padding: 20px 16px;
+  }
+}
+
+/* --- Botones -------------------------------------------------------------- */
+.g-btn-primary.rt-Button:not(.rt-variant-soft):not(.rt-variant-ghost):not(.rt-variant-outline) {
+  background: var(--g-primary-c);
+  color: #fff;
+  box-shadow: var(--g-shadow-cta);
+  font-weight: 600;
+  border-radius: 10px;
+  transition: background-color 150ms, transform 150ms;
+}
+.g-btn-primary.rt-Button:hover:not([data-disabled]) {
+  background: #0044bc;
+}
+.g-btn-primary.rt-Button:active {
+  transform: scale(0.99);
+}
+.g-btn-secondary.rt-Button {
+  background: var(--g-card);
+  color: var(--g-on-surface);
+  border: 1px solid var(--g-outline-variant);
+  box-shadow: none;
+  font-weight: 600;
+  border-radius: 10px;
+}
+.g-btn-secondary.rt-Button:hover:not([data-disabled]) {
+  background: var(--g-surface-low);
+}
+.g-btn-on-navy.rt-Button {
+  background: transparent;
+  color: var(--g-on-navy);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: none;
+  font-weight: 600;
+  border-radius: 10px;
+}
+.g-btn-on-navy.rt-Button:hover:not([data-disabled]) {
+  background: rgba(255, 255, 255, 0.1);
+}
+.g-btn-light.rt-Button {
+  background: #ffffff;
+  color: #0f172a;
+  box-shadow: none;
+  font-weight: 600;
+  border-radius: 10px;
+}
+.g-btn-light.rt-Button:hover:not([data-disabled]) {
+  background: #f8fafc;
+}
+
+/* --- Formularios ---------------------------------------------------------- */
+.g-field .rt-TextFieldRoot,
+.g-field.rt-TextFieldRoot,
+.g-field .rt-TextAreaRoot {
+  --text-field-focus-color: #1d5ce5;
+  background: var(--g-card);
+  box-shadow: inset 0 0 0 1px var(--g-outline-variant);
+  border-radius: 10px;
+}
+.g-field .rt-TextFieldRoot:focus-within,
+.g-field.rt-TextFieldRoot:focus-within {
+  box-shadow: inset 0 0 0 1px #1d5ce5, 0 0 0 3px rgba(29, 92, 229, 0.2);
+}
+.g-link {
+  color: var(--g-primary-c) !important;
+  font-weight: 600;
+  text-decoration: none !important;
+  transition: color 150ms;
+}
+.g-link:hover {
+  color: var(--g-primary) !important;
+}
+
+/* --- Píldoras ------------------------------------------------------------- */
+.g-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 9999px;
+  padding: 4px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.g-pill-success {
+  background: var(--g-success-c);
+  color: var(--g-on-success-c);
+  border: 1px solid color-mix(in srgb, var(--g-success) 20%, transparent);
+}
+.g-pill-neutral {
+  background: var(--g-card);
+  color: var(--g-on-variant);
+  border: 1px solid var(--g-outline-variant);
+}
+.g-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  flex-shrink: 0;
+  background: var(--g-primary-c);
+}
+
+/* --- Stepper (pestañas del wizard) --------------------------------------- */
+.g-stepper.rt-TabsList {
+  box-shadow: none;
+  gap: 8px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  padding: 8px;
+  background: var(--g-card);
+  border: 1px solid var(--g-outline-variant);
+  border-radius: 16px;
+}
+.g-step.rt-TabsTrigger {
+  height: auto;
+  padding: 8px 12px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+.g-step.rt-TabsTrigger::before {
+  display: none;
+}
+.g-step .rt-TabsTriggerInner,
+.g-step .rt-TabsTriggerInnerHidden {
+  padding: 0;
+  background: transparent !important;
+}
+.g-step:hover .rt-TabsTriggerInner {
+  background: transparent;
+}
+.g-step.rt-TabsTrigger:hover {
+  background: var(--g-surface-low);
+}
+.g-step[data-state="active"] {
+  background: var(--g-secondary-c) !important;
+}
+.g-step-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  border: 1px solid var(--g-outline-variant);
+  color: var(--g-on-variant);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+  flex-shrink: 0;
+  background: var(--g-card);
+}
+.g-step[data-state="active"] .g-step-num {
+  background: var(--g-primary-c);
+  border-color: var(--g-primary-c);
+  color: #fff;
+}
+.g-step-kicker {
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0.75px;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: var(--g-on-variant);
+  text-align: left;
+}
+.g-step[data-state="active"] .g-step-kicker {
+  color: var(--g-primary);
+}
+.g-step-label {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+  color: var(--g-on-variant);
+  text-align: left;
+}
+.g-step[data-state="active"] .g-step-label {
+  font-weight: 600;
+  color: var(--g-on-surface);
+}
+.g-step-sep {
+  width: 24px;
+  height: 1px;
+  background: var(--g-outline-variant);
+  flex-shrink: 0;
+  align-self: center;
+}
+
+/* --- Navegación lateral (categorías / filtros) --------------------------- */
+.g-side-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: var(--g-on-variant);
+  font-family: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 150ms, color 150ms;
+}
+.g-side-item:hover {
+  background: var(--g-surface-low);
+}
+.g-side-item[data-active="true"] {
+  background: var(--g-secondary-c);
+  color: var(--g-primary);
+  font-weight: 600;
+}
+.g-side-count {
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  border-radius: 9999px;
+  padding: 2px 8px;
+}
+.g-side-item[data-active="true"] .g-side-count {
+  background: var(--g-card);
+}
+
+/* --- Tarjetas de factor --------------------------------------------------- */
+.g-factor {
+  background: var(--g-card);
+  border: 1px solid var(--g-outline-variant);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: var(--g-shadow-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  height: 100%;
+  transition: border-color 150ms, opacity 150ms;
+}
+.g-factor[data-highlight="true"] {
+  border-color: color-mix(in srgb, var(--g-primary-c) 60%, transparent);
+}
+.g-factor[data-muted="true"] {
+  opacity: 0.6;
+}
+
+/* --- Lista de criterios (pasos 3-4) -------------------------------------- */
+.g-panel {
+  background: var(--g-card);
+  border: 1px solid var(--g-outline-variant);
+  border-radius: 16px;
+  box-shadow: var(--g-shadow-card);
+  overflow: hidden;
+  width: 100%;
+}
+.g-panel-head {
+  background: color-mix(in srgb, var(--g-surface-low) 60%, transparent);
+  border-bottom: 1px solid var(--g-outline-variant);
+  padding: 16px 24px;
+}
+.g-group-head {
+  background: var(--g-surface-low);
+  border-bottom: 1px solid var(--g-outline-variant);
+  padding: 14px 24px;
+}
+.g-panel > .g-group-head:not(:first-child) {
+  border-top: 1px solid var(--g-outline-variant);
+}
+.g-row {
+  padding: 16px 24px;
+  border-bottom: 1px solid color-mix(in srgb, var(--g-outline-variant) 60%, transparent);
+}
+.g-row:last-child {
+  border-bottom: none;
+}
+
+/* --- Tablas Radix dentro de tarjetas ------------------------------------- */
+.g-table .rt-TableColumnHeaderCell {
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0.75px;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: var(--g-on-variant);
+  background: color-mix(in srgb, var(--g-surface-low) 60%, transparent);
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+.g-table .rt-TableCell:first-child,
+.g-table .rt-TableRowHeaderCell:first-child,
+.g-table .rt-TableColumnHeaderCell:first-child {
+  padding-left: 24px;
+}
+.g-table .rt-TableCell:last-child,
+.g-table .rt-TableColumnHeaderCell:last-child {
+  padding-right: 24px;
+}
+.g-table .rt-TableRootTable {
+  --table-row-box-shadow: inset 0 -1px color-mix(in srgb, var(--g-outline-variant) 60%, transparent);
+}
+
+/* --- FODA ----------------------------------------------------------------- */
+.g-foda {
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: 100%;
+}
+.g-foda-f {
+  background: color-mix(in srgb, var(--g-success-c) 50%, transparent);
+  border: 1px solid color-mix(in srgb, var(--g-success) 20%, transparent);
+}
+.g-foda-o {
+  background: color-mix(in srgb, var(--g-secondary-c) 60%, transparent);
+  border: 1px solid color-mix(in srgb, var(--g-primary-c) 20%, transparent);
+}
+.g-foda-d {
+  background: var(--g-warning-c);
+  border: 1px solid color-mix(in srgb, var(--g-on-warning-c) 20%, transparent);
+}
+.g-foda-a {
+  background: color-mix(in srgb, var(--g-error-c) 30%, transparent);
+  border: 1px solid color-mix(in srgb, var(--g-error) 20%, transparent);
+}
+.g-foda-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--g-card);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* --- Anillo de progreso --------------------------------------------------- */
+.g-ring {
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.g-ring-inner {
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* --- Subida de archivos --------------------------------------------------- */
+.g-dropzone {
+  border: 1.5px dashed var(--g-outline);
+  border-radius: 16px;
+  background: var(--g-surface-low);
+  transition: border-color 150ms, background-color 150ms;
+  cursor: pointer;
+}
+.g-dropzone:hover {
+  border-color: var(--g-primary-c);
+  background: var(--g-secondary-c);
+}
