@@ -1,0 +1,468 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GUIOS — Recomendación de Adopción</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-navy': '#0F2764',
+        'brand-navy-deep': '#081740',
+        'on-brand-navy': '#FFFFFF',
+        'on-brand-navy-muted': '#CBD5E1',
+        'light-primary': '#0044BC',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D5CE5',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#4B5C94',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EFF4FF',
+        'light-on-secondary-container': '#1E3A8A',
+        'light-error': '#BF0715',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000B',
+        'light-success': '#15803D',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#DCFCE7',
+        'light-on-success-container': '#166534',
+        'light-warning-container': '#FEFCE8',
+        'light-on-warning-container': '#854D0E',
+        'light-background': '#F4F6FA',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F4F6FA',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#EFF4FF',
+        'light-surface-container-high': '#E2E8F0',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#94A3B8',
+        'light-outline-variant': '#E2E8F0',
+        'dark-primary': '#B4C5FF',
+        'dark-on-primary': '#002979',
+        'dark-primary-container': '#1D5CE5',
+        'dark-on-primary-container': '#E1E5FF',
+        'dark-secondary': '#B5C4FF',
+        'dark-on-secondary': '#1A2D63',
+        'dark-secondary-container': '#32447B',
+        'dark-on-secondary-container': '#DBE1FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000B',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#031427',
+        'dark-on-background': '#D3E4FE',
+        'dark-surface': '#031427',
+        'dark-surface-container-lowest': '#000F21',
+        'dark-surface-container-low': '#0B1C30',
+        'dark-surface-container': '#102034',
+        'dark-surface-container-high': '#1B2B3F',
+        'dark-on-surface': '#D3E4FE',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#64748B',
+        'dark-outline-variant': '#1E293B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '40px',
+      },
+      fontFamily: {
+        'display': ['"DM Sans"', 'sans-serif'],
+        'headline': ['"DM Sans"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'metric': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.75px', fontWeight: '500' }],
+        'metric-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Application Header & Stepper -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-xl py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+      <!-- Brand -->
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-10 h-10 rounded-md bg-light-primary-container flex items-center justify-center shrink-0 text-light-on-primary-container">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">layers</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-title text-title-lg text-light-on-surface tracking-tight" data-design-text-token="title-lg">GUIOS</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">FLOSS Decision Intelligence</span>
+        </div>
+      </div>
+
+      <!-- 3-Step Wizard Stepper -->
+      <nav aria-label="Pasos de evaluación" class="flex items-center gap-gutter-md">
+        <a href="../factors/SeleccionFactores.html" class="flex items-center gap-gutter-sm hover:opacity-80 transition-opacity">
+          <span class="w-7 h-7 rounded-full border border-light-primary-container/40 bg-light-secondary-container text-light-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
+          </span>
+          <div class="flex flex-col">
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">PASO 1</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Selección de factores</span>
+          </div>
+        </a>
+
+        <div class="w-10 h-px bg-light-primary-container hidden sm:block" aria-hidden="true"></div>
+
+        <a href="../evaluation/EvaluacionSubfactores.html" class="flex items-center gap-gutter-sm hover:opacity-80 transition-opacity">
+          <span class="w-7 h-7 rounded-full border border-light-primary-container/40 bg-light-secondary-container text-light-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
+          </span>
+          <div class="flex flex-col">
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">PASO 2</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Evaluación</span>
+          </div>
+        </a>
+
+        <div class="w-10 h-px bg-light-primary-container hidden sm:block" aria-hidden="true"></div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-7 h-7 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center font-label text-label-md shrink-0" data-design-text-token="label-md">3</span>
+          <div class="flex flex-col">
+            <span class="font-label text-label-sm text-light-primary uppercase" data-design-text-token="label-sm">PASO 3</span>
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Recomendación</span>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Save Status & User Profile -->
+      <div class="flex items-center gap-gutter-lg">
+        <div class="flex items-center gap-gutter-xs">
+          <span class="w-2 h-2 rounded-full bg-light-success" aria-hidden="true"></span>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Guardado</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <div class="flex flex-col items-end">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Mfsmmdfs</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Evaluador de TI</span>
+          </div>
+          <div class="w-9 h-9 rounded-full bg-light-secondary-container flex items-center justify-center text-light-primary shrink-0">
+            <span class="font-label text-label-md" data-design-text-token="label-md">MF</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Recommendation Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-xl py-gutter-xl flex flex-col gap-gutter-lg">
+
+      <!-- Page Header Row -->
+      <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-primary uppercase" data-design-text-token="label-sm">PASOS 5 Y 6 · ANÁLISIS COMPLETADO</span>
+          <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">
+            Recomendación de adopción
+          </h1>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+            Vista ejecutiva basada en tus prioridades y criterios de evaluación.
+          </p>
+        </div>
+
+        <a href="../evaluation/EvaluacionSubfactores.html" class="inline-flex items-center justify-center gap-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-2 text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_back</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Revisar evaluación</span>
+        </a>
+      </div>
+
+      <!-- 3-Column Executive Summary Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+
+        <!-- Left Column: 3 Stacked Metric Cards -->
+        <aside class="lg:col-span-3 flex flex-col gap-gutter-md justify-between">
+
+          <!-- Card 1: Ponderación Media del Factor -->
+          <article class="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Ponderación Media del Factor</span>
+              <div class="w-8 h-8 rounded-DEFAULT bg-light-secondary-container flex items-center justify-center text-light-primary-container shrink-0">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">bar_chart</span>
+              </div>
+            </div>
+            <span class="font-metric text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">50.00</span>
+            <p class="font-body text-body-sm text-light-on-surface-variant flex items-center gap-gutter-xs" data-design-text-token="body-sm">
+              <span class="material-symbols-outlined text-body-md text-light-success" aria-hidden="true">trending_up</span>
+              <span class="font-label text-label-md text-light-success tabular-nums" data-design-text-token="label-md">+8.4%</span>
+              <span>sobre el mínimo recomendado</span>
+            </p>
+          </article>
+
+          <!-- Card 2: Viabilidad Global -->
+          <article class="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md flex-1">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Viabilidad global</span>
+              <span class="font-label text-label-lg text-light-primary-container tabular-nums" data-design-text-token="label-lg">78%</span>
+            </div>
+
+            <!-- 5-Bar Mini Column Chart -->
+            <div class="grid grid-cols-5 gap-gutter-sm items-end pt-gutter-md h-36">
+              <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+                <div class="w-full h-14 rounded-t-sm bg-light-surface-container"></div>
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Téc.</span>
+              </div>
+              <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+                <div class="w-full h-20 rounded-t-sm bg-light-surface-container"></div>
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Org.</span>
+              </div>
+              <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+                <div class="w-full h-16 rounded-t-sm bg-light-surface-container"></div>
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Eco.</span>
+              </div>
+              <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+                <div class="w-full h-24 rounded-t-sm bg-light-surface-container"></div>
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Com.</span>
+              </div>
+              <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+                <span class="font-label text-label-sm text-light-primary-container tabular-nums" data-design-text-token="label-sm">78</span>
+                <div class="w-full h-20 rounded-t-sm bg-light-primary-container"></div>
+                <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Total</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3: Confianza del análisis -->
+          <article class="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Confianza del análisis</span>
+              <span class="font-label text-label-md text-light-success" data-design-text-token="label-md">Alta</span>
+            </div>
+            <div class="grid grid-cols-5 gap-gutter-xs" aria-label="Nivel de confianza 4 de 5">
+              <div class="h-1.5 rounded-full bg-light-primary-container"></div>
+              <div class="h-1.5 rounded-full bg-light-primary-container"></div>
+              <div class="h-1.5 rounded-full bg-light-primary-container"></div>
+              <div class="h-1.5 rounded-full bg-light-primary-container"></div>
+              <div class="h-1.5 rounded-full bg-light-surface-container-high"></div>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+              Basado en 18 factores y 64 criterios
+            </p>
+          </article>
+
+        </aside>
+
+        <!-- Center Column: Strategic Matrix (SWOT) -->
+        <section aria-label="Matriz estratégica FODA" class="lg:col-span-5 flex flex-col gap-gutter-md">
+          <div class="flex items-end justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">MATRIZ ESTRATÉGICA</span>
+              <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Análisis FODA</h2>
+            </div>
+            <div class="flex items-center gap-gutter-xs">
+              <span class="w-2 h-2 rounded-full bg-light-success" aria-hidden="true"></span>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Actualizado</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md flex-1 items-stretch">
+            <!-- Fortalezas -->
+            <article class="h-full rounded-lg border border-light-success/20 bg-light-success-container/50 p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="w-7 h-7 rounded-DEFAULT bg-light-surface-container-lowest border border-light-success/20 flex items-center justify-center text-light-success">
+                    <span class="material-symbols-outlined text-body-lg" aria-hidden="true">check</span>
+                  </span>
+                  <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Fortalezas</h3>
+                </div>
+                <span class="font-label text-label-md text-light-on-surface-variant tabular-nums" data-design-text-token="label-md">3</span>
+              </header>
+              <ul class="flex flex-col gap-gutter-sm font-body text-body-sm text-light-on-surface-variant">
+                <li data-design-text-token="body-sm">• Alta compatibilidad multiplataforma</li>
+                <li data-design-text-token="body-sm">• Uso consolidado de estándares abiertos</li>
+                <li data-design-text-token="body-sm">• Integración flexible con sistemas actuales</li>
+              </ul>
+            </article>
+
+            <!-- Oportunidades -->
+            <article class="h-full rounded-lg border border-light-primary-container/20 bg-light-secondary-container/60 p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="w-7 h-7 rounded-DEFAULT bg-light-surface-container-lowest border border-light-primary-container/20 flex items-center justify-center text-light-primary-container">
+                    <span class="material-symbols-outlined text-body-lg" aria-hidden="true">trending_up</span>
+                  </span>
+                  <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Oportunidades</h3>
+                </div>
+                <span class="font-label text-label-md text-light-on-surface-variant tabular-nums" data-design-text-token="label-md">3</span>
+              </header>
+              <ul class="flex flex-col gap-gutter-sm font-body text-body-sm text-light-on-surface-variant">
+                <li data-design-text-token="body-sm">• Ecosistema cloud en crecimiento</li>
+                <li data-design-text-token="body-sm">• Mayor interoperabilidad con terceros</li>
+                <li data-design-text-token="body-sm">• Comunidad activa de desarrollo</li>
+              </ul>
+            </article>
+
+            <!-- Debilidades -->
+            <article class="h-full rounded-lg border border-light-on-warning-container/20 bg-light-warning-container p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="w-7 h-7 rounded-DEFAULT bg-light-surface-container-lowest border border-light-on-warning-container/20 flex items-center justify-center text-light-on-warning-container">
+                    <span class="material-symbols-outlined text-body-lg" aria-hidden="true">warning</span>
+                  </span>
+                  <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Debilidades</h3>
+                </div>
+                <span class="font-label text-label-md text-light-on-surface-variant tabular-nums" data-design-text-token="label-md">2</span>
+              </header>
+              <ul class="flex flex-col gap-gutter-sm font-body text-body-sm text-light-on-surface-variant">
+                <li data-design-text-token="body-sm">• Certificaciones sectoriales limitadas</li>
+                <li data-design-text-token="body-sm">• Curva inicial de capacitación</li>
+              </ul>
+            </article>
+
+            <!-- Amenazas -->
+            <article class="h-full rounded-lg border border-light-error/20 bg-light-error-container/30 p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="w-7 h-7 rounded-DEFAULT bg-light-surface-container-lowest border border-light-error/20 flex items-center justify-center text-light-error">
+                    <span class="material-symbols-outlined text-body-lg" aria-hidden="true">error_outline</span>
+                  </span>
+                  <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Amenazas</h3>
+                </div>
+                <span class="font-label text-label-md text-light-on-surface-variant tabular-nums" data-design-text-token="label-md">2</span>
+              </header>
+              <ul class="flex flex-col gap-gutter-sm font-body text-body-sm text-light-on-surface-variant">
+                <li data-design-text-token="body-sm">• Dependencia del soporte comunitario</li>
+                <li data-design-text-token="body-sm">• Riesgo moderado en formatos heredados</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <!-- Right Column: Dark Navy Executive Verdict Card -->
+        <aside class="lg:col-span-4 rounded-xl bg-gradient-to-b from-brand-navy to-brand-navy-deep text-on-brand-navy p-gutter-xl shadow-lg flex flex-col justify-between gap-gutter-lg">
+          <div class="flex flex-col items-center text-center gap-gutter-md">
+            <span class="inline-flex items-center gap-gutter-xs rounded-full bg-on-brand-navy/10 border border-on-brand-navy/15 px-gutter-md py-gutter-xs font-label text-label-sm text-on-brand-navy-muted uppercase" data-design-text-token="label-sm">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">auto_awesome</span>
+              RECOMENDADO CON PAUTAS
+            </span>
+
+            <!-- Circular Viability Ring -->
+            <div class="flex flex-col items-center gap-gutter-xs my-gutter-xs">
+              <div class="relative w-32 h-32 flex items-center justify-center">
+                <svg viewBox="0 0 120 120" class="w-32 h-32 -rotate-90" role="img" aria-label="78 por ciento Viabilidad de Adopción">
+                  <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="8"></circle>
+                  <circle cx="60" cy="60" r="50" fill="none" stroke="#628AFF" stroke-width="8" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="69.1"></circle>
+                </svg>
+                <span class="absolute font-metric text-headline-lg text-on-brand-navy tabular-nums" data-design-text-token="headline-lg">78%</span>
+              </div>
+              <span class="font-body text-label-sm text-on-brand-navy-muted" data-design-text-token="label-sm">Viabilidad de Adopción</span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <h2 class="font-headline text-title-lg text-on-brand-navy text-balance" data-design-text-token="title-lg">
+                Una decisión sólida, con margen de mejora.
+              </h2>
+              <p class="font-body text-body-sm text-on-brand-navy-muted text-pretty" data-design-text-token="body-sm">
+                GUIOS presenta un alto potencial de adopción. Recomendamos avanzar con un plan gradual que mitigue los riesgos identificados.
+              </p>
+            </div>
+          </div>
+
+          <!-- Next Milestone Callout -->
+          <div class="rounded-md bg-on-brand-navy/10 border border-on-brand-navy/15 p-gutter-md flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-lg text-on-brand-navy-muted shrink-0" aria-hidden="true">adjust</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-brand-navy" data-design-text-token="label-md">Próximo hito recomendado</span>
+              <span class="font-body text-body-sm text-on-brand-navy-muted" data-design-text-token="body-sm">Piloto técnico de 4–6 semanas</span>
+            </div>
+          </div>
+
+          <!-- Stacked Action Buttons -->
+          <div class="flex flex-col gap-gutter-sm">
+            <button type="button" class="w-full inline-flex items-center justify-between gap-gutter-sm rounded-md bg-light-primary-container px-gutter-md py-3 text-light-on-primary-container shadow-md hover:bg-light-primary transition-colors duration-state-change">
+              <span class="inline-flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">auto_awesome</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">Analizar con IA</span>
+              </span>
+              <span class="rounded-sm bg-brand-navy-deep px-gutter-sm py-gutter-xs font-label text-label-sm text-on-brand-navy shrink-0" data-design-text-token="label-sm">Gemini / OpenAI</span>
+            </button>
+
+            <button type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-md bg-light-surface-container-lowest px-gutter-md py-3 text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">download</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Descargar Informe Detallado</span>
+              <span class="rounded-sm bg-light-surface-container-high px-gutter-xs py-gutter-xs font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">PDF</span>
+            </button>
+
+            <button type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-md border border-on-brand-navy/25 bg-transparent px-gutter-md py-3 text-on-brand-navy hover:bg-on-brand-navy/10 transition-colors duration-state-change">
+              <span class="font-label text-label-md" data-design-text-token="label-md">Iniciar Plan de Migración</span>
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+            </button>
+          </div>
+
+          <div class="flex items-center justify-center gap-gutter-xs text-on-brand-navy-muted">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">verified_user</span>
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Informe generado con metodología GUIOS</span>
+          </div>
+        </aside>
+
+      </div>
+    </main>
+
+  </div>
+
+
+</body></html>
