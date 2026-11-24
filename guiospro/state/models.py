@@ -77,6 +77,14 @@ class SummaryRow:
 
 
 @dataclass
+class DimensionCount:
+    """Filtro de categorías de los pasos 1-2 (solo presentación)."""
+
+    nombre: str = ""
+    count: int = 0
+
+
+@dataclass
 class FodaCount:
     foda: str = ""
     count: int = 0

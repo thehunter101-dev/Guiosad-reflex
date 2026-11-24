@@ -46,6 +46,7 @@ from ..settings import get_settings
 from .auth_state import AuthState
 from .dashboard_state import ESTADO_LABEL
 from .models import (
+    DimensionCount,
     EvidenceRow,
     FactorRow,
     FodaCount,
@@ -91,6 +92,7 @@ class EvaluationState(AuthState):
     dictamen_provisional: str = ""
 
     filtro: str = FILTERS[0]
+    factor_dim: str = ""  # Filtro visual por dimensión en los pasos 1-2 ("" = todas).
 
     # Contexto / IA
     repo_url_input: str = ""
@@ -140,6 +142,26 @@ class EvaluationState(AuthState):
     @rx.var
     def ai_configured(self) -> bool:
         return get_settings().ai_enabled
+
+    # --- Derivados de pasos 1-2 (presentación) -----------------------------
+
+    @rx.var
+    def dimension_counts(self) -> list[DimensionCount]:
+        counts: dict[str, int] = {}
+        for f in self.factors:
+            counts[f.dimension] = counts.get(f.dimension, 0) + 1
+        return [DimensionCount(nombre=k, count=v) for k, v in counts.items()]
+
+    @rx.var
+    def visible_factors(self) -> list[FactorRow]:
+        if not self.factor_dim:
+            return list(self.factors)
+        return [f for f in self.factors if f.dimension == self.factor_dim]
+
+    @rx.var
+    def relevant_pct(self) -> int:
+        total = len(self.factors)
+        return round(100 * sum(1 for f in self.factors if f.relevante) / total) if total else 0
 
     # --- Derivados de pasos 3-4 ---------------------------------------------
 
@@ -334,6 +356,10 @@ class EvaluationState(AuthState):
         with session_scope() as session:
             repo.set_alcance(session, ef_id, AlcanceAplicado(value))
             self._reload(session)
+
+    @rx.event
+    def set_factor_dim(self, value: str):
+        self.factor_dim = value
 
     # --- Pasos 3 y 4 (guardado reactivo) ------------------------------------
 

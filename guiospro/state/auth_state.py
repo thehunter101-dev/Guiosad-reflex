@@ -31,6 +31,12 @@ class AuthState(rx.State):
     def is_admin(self) -> bool:
         return self.user_rol == Rol.ADMIN.value
 
+    @rx.var
+    def user_initials(self) -> str:
+        """Iniciales para el avatar de la cabecera (solo presentación)."""
+        parts = self.user_name.split()
+        return "".join(p[0] for p in parts[:2]).upper() or "?"
+
     # --- Utilidades internas ------------------------------------------------
 
     def _set_user(self, user: Usuario | None) -> None:

@@ -15,52 +15,79 @@ def _error() -> rx.Component:
 
 def _field(label: str, name: str, type_: str = "text", **props) -> rx.Component:
     return rx.vstack(
-        rx.text(label, size="2", weight="medium"),
-        rx.input(name=name, type=type_, width="100%", **props),
+        rx.text(label, class_name="g-label", as_="label"),
+        rx.input(name=name, type=type_, width="100%", size="3", **props),
         spacing="1",
+        width="100%",
+        class_name="g-field",
+    )
+
+
+def _submit(label: str) -> rx.Component:
+    return rx.button(
+        label,
+        rx.icon("arrow-right", size=18),
+        type="submit",
+        width="100%",
+        size="3",
+        class_name="g-btn-primary",
+    )
+
+
+def _switch(prompt: str, label: str, href: str) -> rx.Component:
+    return rx.text(
+        prompt, " ",
+        rx.link(label, href=href, class_name="g-link"),
+        class_name="g-body-sm",
+        text_align="center",
         width="100%",
     )
 
 
 def login_page() -> rx.Component:
     return auth_shell(
-        rx.heading("Iniciar sesión", size="4"),
-        _error(),
+        "Iniciar Sesión",
+        "Accede a tu espacio de evaluación FLOSS",
         rx.form(
             rx.vstack(
-                _field("Correo", "email", "email", required=True, auto_complete="email"),
-                _field("Contraseña", "password", "password", required=True, auto_complete="current-password"),
-                rx.button("Entrar", type="submit", width="100%"),
-                spacing="3",
+                _error(),
+                _field("Correo electrónico", "email", "email", required=True, auto_complete="email",
+                       placeholder="usuario@dominio.com"),
+                _field("Contraseña", "password", "password", required=True,
+                       auto_complete="current-password", placeholder="Tu contraseña"),
+                _submit("Iniciar Sesión"),
+                _switch("¿No tienes cuenta?", "Regístrate aquí", "/registro"),
+                spacing="5",
                 width="100%",
             ),
             on_submit=AuthState.login,
             reset_on_submit=False,
             width="100%",
         ),
-        rx.text("¿No tiene cuenta? ", rx.link("Regístrese", href="/registro"), size="2"),
     )
 
 
 def register_page() -> rx.Component:
     return auth_shell(
-        rx.heading("Crear cuenta", size="4"),
-        rx.text("El primer usuario registrado será administrador.", size="1", color_scheme="gray"),
-        _error(),
+        "Crear cuenta",
+        "El primer usuario registrado será administrador.",
         rx.form(
             rx.vstack(
-                _field("Nombre completo", "nombre", required=True),
-                _field("Correo", "email", "email", required=True),
-                _field("Organización", "organizacion"),
-                _field("Contraseña (mín. 8)", "password", "password", required=True, auto_complete="new-password"),
-                _field("Confirmar contraseña", "confirm", "password", required=True, auto_complete="new-password"),
-                rx.button("Registrarse", type="submit", width="100%"),
-                spacing="3",
+                _error(),
+                _field("Nombre completo", "nombre", required=True, placeholder="Nombre y apellido"),
+                _field("Correo electrónico", "email", "email", required=True, placeholder="usuario@dominio.com"),
+                _field("Organización", "organizacion", placeholder="Opcional"),
+                _field("Contraseña (mín. 8)", "password", "password", required=True,
+                       auto_complete="new-password"),
+                _field("Confirmar contraseña", "confirm", "password", required=True,
+                       auto_complete="new-password"),
+                _submit("Registrarse"),
+                _switch("¿Ya tienes cuenta?", "Inicia sesión", "/login"),
+                spacing="4",
                 width="100%",
             ),
             on_submit=AuthState.register,
             reset_on_submit=False,
             width="100%",
         ),
-        rx.text("¿Ya tiene cuenta? ", rx.link("Inicie sesión", href="/login"), size="2"),
     )

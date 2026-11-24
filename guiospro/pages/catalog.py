@@ -161,8 +161,8 @@ def _subfactor_row(s: CatalogSubfactorRow) -> rx.Component:
 
 def _section(title: str, on_new, *children) -> rx.Component:
     return rx.vstack(
-        rx.hstack(rx.heading(title, size="4"), rx.spacer(),
-                  rx.button(rx.icon("plus", size=14), "Nuevo", size="1", on_click=on_new), width="100%"),
+        rx.hstack(rx.text(title, class_name="g-title-lg"), rx.spacer(),
+                  rx.button(rx.icon("plus", size=14), "Nuevo", size="2", class_name="g-btn-secondary", on_click=on_new), width="100%"),
         *children,
         width="100%",
         spacing="2",
@@ -186,6 +186,7 @@ def catalog_page() -> rx.Component:
             "Catálogo GUIOS",
             "Gestione dimensiones, factores y subfactores sin modificar código. Los cambios aplican a las "
             "evaluaciones nuevas; desactive en lugar de eliminar los elementos ya usados en evaluaciones.",
+            eyebrow_text="Administración",
         ),
         _section("Dimensiones", S.open_dimension(0),
                  _table(("Código", "Nombre", "Activa", ""), S.dimensions, _dimension_row)),

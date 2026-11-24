@@ -73,10 +73,12 @@ def calibration_page() -> rx.Component:
             "Recupera artículos sobre adopción/evaluación de software open source publicados en el periodo "
             "configurado (OpenAlex, Crossref y Semantic Scholar), filtra su pertinencia con Google AI y calcula "
             "r = c / n, el cuartil IL y la importancia sugerida IS = M(IE = 3, IL) de cada factor.",
+            eyebrow_text="Administración",
         ),
         rx.flex(
             rx.button(rx.icon("play", size=16), "Ejecutar calibración ", S.periodo, on_click=S.run,
-                      loading=S.running, disabled=~S.ai_configured),
+                      loading=S.running, disabled=~S.ai_configured, size="3",
+                      class_name="g-btn-primary"),
             rx.cond(
                 S.runs.length() > 0,
                 rx.select.root(
