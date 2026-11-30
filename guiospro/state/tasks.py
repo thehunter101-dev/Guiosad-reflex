@@ -7,6 +7,11 @@ from typing import Any
 Notify = Callable[[str], None]
 
 
+async def run_db(fn: Callable[..., Any], *args: Any, **kwargs: Any) -> Any:
+    """Ejecuta una función síncrona de acceso a BD en un hilo para no bloquear el event loop."""
+    return await asyncio.to_thread(fn, *args, **kwargs)
+
+
 async def run_with_progress(
     state: Any,
     log_attr: str,

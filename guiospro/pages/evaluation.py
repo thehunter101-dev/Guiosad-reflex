@@ -156,10 +156,12 @@ def _task_panel() -> rx.Component:
                         rx.icon("circle-check", color="var(--g-success)", flex_shrink="0")),
                 rx.vstack(rx.foreach(S.task_log, lambda m: rx.text(m, class_name="g-body")), spacing="1"),
                 align="start",
-                spacing="3",
+                spacing="0",
+                class_name="g-gap-3",
             ),
             width="100%",
             padding="16px 20px",
+            compact=True,
         ),
     )
 
@@ -486,7 +488,8 @@ def _ai_panel(card_: SubfactorCard) -> rx.Component:
                         rx.badge(rx.icon("flag", size=12), "Revisión prioritaria", color_scheme="orange",
                                  radius="full")),
                 wrap="wrap",
-                spacing="2",
+                spacing="0",
+                class_name="g-gap-3",
             ),
             rx.accordion.root(
                 rx.accordion.item(
@@ -644,7 +647,7 @@ def _weighting_tab() -> rx.Component:
                     rx.cond(
                         S.can_edit_scores & (S.modo == "hibrido_ia"),
                         rx.button(rx.icon("check-check", size=16), "Validar propuestas con evidencia",
-                                  size="3", width="100%", class_name="g-btn-secondary",
+                                  size="1", width="100%", class_name="g-btn-secondary",
                                   on_click=S.accept_all_ai),
                     ),
                     tip("Consejo de evaluación",
@@ -668,7 +671,8 @@ def _weighting_tab() -> rx.Component:
                     flex="1 1 600px",
                     min_width="0",
                 ),
-                gap="6",
+                column_gap="48px",
+                row_gap="24px",
                 wrap="wrap",
                 align="start",
                 width="100%",
@@ -677,7 +681,7 @@ def _weighting_tab() -> rx.Component:
                        icon="info", width="100%"),
         ),
         width="100%",
-        spacing="5",
+        spacing="6",
     )
 
 
@@ -751,20 +755,17 @@ def _foda_quadrant(tipo: str) -> rx.Component:
 
 def _metric_card(label: str, icon: str, value: rx.Component, foot: rx.Component) -> rx.Component:
     return card(
-        rx.vstack(
-            rx.hstack(
-                rx.text(label, class_name="g-body-sm"),
-                icon_tile(icon, size=32, icon_size=16),
-                justify="between",
-                align="start",
-                width="100%",
-            ),
-            value,
-            foot,
-            spacing="2",
+        rx.hstack(
+            rx.text(label, class_name="g-body-sm"),
+            icon_tile(icon, size=32, icon_size=16),
+            justify="between",
+            align="start",
             width="100%",
         ),
+        value,
+        foot,
         width="100%",
+        compact=True,
     )
 
 
@@ -850,11 +851,12 @@ def _verdict_card() -> rx.Component:
         rx.hstack(
             rx.icon("shield-check", size=14),
             rx.text("Informe generado con metodología GUIOS", font_size="11px"),
-            spacing="1",
+            spacing="0",
             align="center",
             justify="center",
             color="var(--g-on-navy-muted)",
             width="100%",
+            class_name="g-gap-3",
         ),
         direction="column",
         justify="between",
@@ -919,7 +921,7 @@ def _verdict_tab() -> rx.Component:
                 rx.grid(
                     *[_foda_quadrant(t) for t in _FODA_STYLE],
                     columns=rx.breakpoints(initial="1", sm="2"),
-                    gap="4",
+                    spacing="4",
                     width="100%",
                     flex="1",
                 ),
@@ -928,7 +930,8 @@ def _verdict_tab() -> rx.Component:
                 min_width="0",
             ),
             _verdict_card(),
-            gap="5",
+            column_gap="38px",
+            row_gap="14px",
             wrap="wrap",
             align="stretch",
             width="100%",
@@ -986,7 +989,7 @@ def _verdict_tab() -> rx.Component:
             ),
         ),
         width="100%",
-        spacing="5",
+        spacing="7",  # más separación entre las secciones del paso 5 y 6
     )
 
 

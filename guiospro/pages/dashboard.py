@@ -29,6 +29,7 @@ def _create_dialog() -> rx.Component:
             ),
             rx.form(
                 rx.vstack(
+                    rx.input(type="hidden", name="idempotency_key", value=""),
                     _field("Software *", "nombre_software", "p. ej. Moodle", required=True),
                     _field("Versión", "version", "p. ej. 4.4"),
                     _field("Repositorio GitHub/GitLab", "url_repositorio", "https://github.com/org/proyecto"),
@@ -38,9 +39,9 @@ def _create_dialog() -> rx.Component:
                         rx.callout(DashboardState.form_error, icon="triangle-alert", color_scheme="red", size="1"),
                     ),
                     rx.flex(
-                        rx.dialog.close(rx.button("Cancelar", type="button", size="3", class_name="g-btn-secondary")),
+                        rx.dialog.close(rx.button("Cancelar", type="button", size="3", class_name="g-btn-secondary", disabled=DashboardState.busy)),
                         rx.button("Crear", rx.icon("arrow-right", size=16), type="submit", size="3",
-                                  class_name="g-btn-primary"),
+                                  class_name="g-btn-primary", loading=DashboardState.busy, disabled=DashboardState.busy),
                         spacing="3",
                         justify="end",
                         width="100%",
@@ -48,7 +49,16 @@ def _create_dialog() -> rx.Component:
                     spacing="4",
                     margin_top="16px",
                 ),
-                on_submit=DashboardState.create,
+                on_submit=[
+                    rx.call_script("""
+                        const inputs = document.querySelectorAll('input[name="idempotency_key"]');
+                        const k = inputs[inputs.length - 1];
+                        if (k && !k.value) {
+                            k.value = crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).substring(2);
+                        }
+                    """),
+                    DashboardState.create,
+                ],
                 reset_on_submit=False,
             ),
         ),

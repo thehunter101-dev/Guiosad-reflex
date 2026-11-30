@@ -8,10 +8,12 @@ from .pages import (
     catalog_page,
     dashboard_page,
     evaluation_page,
+    loading_page,
     login_page,
     register_page,
+    user_management_page,
 )
-from .state import AuthState, CalibrationState, CatalogState, DashboardState, EvaluationState
+from .state import AuthState, CalibrationState, CatalogState, DashboardState, EvaluationState, UserState
 
 app = rx.App(stylesheets=["/guios.css"], style={"font_family": "\"DM Sans\", ui-sans-serif, system-ui, sans-serif"})
 app.add_page(login_page, route="/login", title=f"{APP_TITLE} · Iniciar sesión",
@@ -26,3 +28,7 @@ app.add_page(calibration_page, route="/calibracion", title=f"{APP_TITLE} · Cali
              on_load=[AuthState.require_admin, CalibrationState.load])
 app.add_page(catalog_page, route="/catalogo", title=f"{APP_TITLE} · Catálogo",
              on_load=[AuthState.require_admin, CatalogState.load])
+app.add_page(user_management_page, route="/usuarios", title=f"{APP_TITLE} · Usuarios",
+             on_load=[AuthState.require_admin, UserState.load])
+app.add_page(loading_page, route="/cargando", title=f"{APP_TITLE} · Cargando",
+             on_load=[AuthState.require_login])

@@ -168,3 +168,15 @@ class CatalogSubfactorRow:
     afirmacion: str = ""
     guia_verificacion: str = ""
     activo: bool = True
+
+
+@dataclass
+class UserRow:
+    id: int = 0
+    nombre: str = ""
+    email: str = ""
+    organizacion: str = ""
+    rol: str = ""
+    activo: bool = True
+    creado: str = ""
+

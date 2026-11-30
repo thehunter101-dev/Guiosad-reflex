@@ -194,6 +194,7 @@ class Evaluacion(SQLModel, table=True):
     version: str | None = Field(default=None, max_length=50)
     url_repositorio: str | None = Field(default=None, max_length=500)
     organizacion: str | None = Field(default=None, max_length=200)
+    idempotency_key: str | None = Field(default=None, max_length=64, sa_type=sa.String(64), unique=True, index=True)
     modo: str = Field(default=ModoEvaluacion.MANUAL.value, max_length=20)
     estado: str = Field(default=EstadoEvaluacion.PASO_1.value, max_length=20)
     dictamen_base: str | None = Field(default=None, max_length=1)

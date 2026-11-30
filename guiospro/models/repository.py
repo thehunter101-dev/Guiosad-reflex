@@ -189,7 +189,13 @@ def create_evaluacion(
     version: str | None = None,
     url_repositorio: str | None = None,
     organizacion: str | None = None,
+    idempotency_key: str | None = None,
 ) -> Evaluacion:
+    if idempotency_key:
+        existing = session.exec(select(Evaluacion).where(Evaluacion.idempotency_key == idempotency_key)).first()
+        if existing:
+            return existing
+
     cal = vigente_calibration(session)
     ev = save_entity(
         session,
@@ -200,9 +206,17 @@ def create_evaluacion(
             version=(version or "").strip() or None,
             url_repositorio=(url_repositorio or "").strip() or None,
             organizacion=(organizacion or "").strip() or None,
+            idempotency_key=idempotency_key,
         ),
     )
-    for f in list_factors(session, only_active=True):
+    factors = list_factors(session, only_active=True)
+    all_subfactors = list_subfactors(session, only_active=True)
+    subfactors_by_factor: dict[int, list[Subfactor]] = {}
+    for s in all_subfactors:
+        subfactors_by_factor.setdefault(s.factor_id, []).append(s)
+
+    ef_list: list[EvaluacionFactor] = []
+    for f in factors:
         ef = EvaluacionFactor(
             evaluacion_id=ev.id,
             factor_id=f.id,
@@ -212,10 +226,20 @@ def create_evaluacion(
             alcance_aplicado=_default_alcance(f.tipo_alcance),
         )
         session.add(ef)
-        session.flush()
-        for s in list_subfactors(session, f.id, only_active=True):
-            session.add(EvaluacionSubfactor(evaluacion_factor_id=ef.id, subfactor_id=s.id))
+        ef_list.append(ef)
+
     session.flush()
+
+    es_list: list[EvaluacionSubfactor] = []
+    for ef in ef_list:
+        subs = subfactors_by_factor.get(ef.factor_id, [])
+        for s in subs:
+            es_list.append(EvaluacionSubfactor(evaluacion_factor_id=ef.id, subfactor_id=s.id))
+
+    if es_list:
+        session.add_all(es_list)
+        session.flush()
+
     recompute(session, ev.id)
     return ev
 
@@ -386,10 +410,21 @@ def set_modo(session: Session, evaluacion_id: int, modo: ModoEvaluacion) -> None
     session.flush()
 
 
-def build_input(session: Session, evaluacion_id: int) -> EvaluacionInput:
+def build_input(
+    session: Session,
+    evaluacion_id: int,
+    ef_rows: list[tuple[EvaluacionFactor, Factor, Dimension]] | None = None,
+    es_rows: list[tuple[EvaluacionSubfactor, Subfactor, EvaluacionFactor]] | None = None,
+) -> EvaluacionInput:
+    if ef_rows is None:
+        ef_rows = evaluation_factors(session, evaluacion_id)
+    if es_rows is None:
+        es_rows = evaluation_subfactors(session, evaluacion_id)
+
     scores: dict[int, list[int | None]] = {}
-    for es, _, ef in evaluation_subfactors(session, evaluacion_id):
+    for es, _, ef in es_rows:
         scores.setdefault(ef.id, []).append(es.score_evaluador)
+
     return EvaluacionInput(
         factores=[
             FactorInput(
@@ -400,16 +435,18 @@ def build_input(session: Session, evaluacion_id: int) -> EvaluacionInput:
                 alcance=AlcanceAplicado(ef.alcance_aplicado),
                 scores=scores.get(ef.id, []),
             )
-            for ef, f, _ in evaluation_factors(session, evaluacion_id)
+            for ef, f, _ in ef_rows
         ]
     )
 
 
 def recompute(session: Session, evaluacion_id: int) -> ResultadoEvaluacion:
     """Ejecuta ``core.evaluator`` y persiste IR, relevancia, PM, FODA, dictamen y estado."""
-    result = evaluate(build_input(session, evaluacion_id))
+    ef_rows = evaluation_factors(session, evaluacion_id)
+    es_rows = evaluation_subfactors(session, evaluacion_id)
+    result = evaluate(build_input(session, evaluacion_id, ef_rows=ef_rows, es_rows=es_rows))
     by_ef = {r.factor_id: r for r in result.factores}
-    for ef, _, _ in evaluation_factors(session, evaluacion_id):
+    for ef, _, _ in ef_rows:
         r = by_ef[ef.id]
         ef.ir_calculado = r.ir
         ef.es_relevante = r.es_relevante
@@ -420,13 +457,13 @@ def recompute(session: Session, evaluacion_id: int) -> ResultadoEvaluacion:
     ev = session.get(Evaluacion, evaluacion_id)
     if ev.estado != EstadoEvaluacion.FINALIZADA:
         answered = any(
-            es.score_evaluador is not None for es, _, _ in evaluation_subfactors(session, evaluacion_id)
+            es.score_evaluador is not None for es, _, _ in es_rows
         )
         if result.dictamen is not None:
             estado = EstadoEvaluacion.REVISION
         elif answered:
             estado = EstadoEvaluacion.PASO_3
-        elif any(ef.id_decisor != 1 for ef, _, _ in evaluation_factors(session, evaluacion_id)):
+        elif any(ef.id_decisor != 1 for ef, _, _ in ef_rows):
             estado = EstadoEvaluacion.PASO_2
         else:
             estado = EstadoEvaluacion.PASO_1

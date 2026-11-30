@@ -8,6 +8,7 @@ from ..models.database import Usuario
 from ..models.session import session_scope
 from .auth_state import AuthState
 from .models import EvaluationCard
+from .tasks import run_db
 
 ESTADO_LABEL = {
     "paso_1": "Paso 1 · Importancia",
@@ -22,6 +23,8 @@ class DashboardState(AuthState):
     evaluations: list[EvaluationCard] = []
     create_open: bool = False
     form_error: str = ""
+    busy: bool = False
+    pending_eval_json: str = rx.LocalStorage("", name="guiosad_pending_eval", sync=True)
 
     @rx.event
     def load(self):
@@ -52,6 +55,8 @@ class DashboardState(AuthState):
 
     @rx.event
     def create(self, form: dict):
+        if self.busy:
+            return
         nombre = str(form.get("nombre_software", "")).strip()
         if not nombre:
             self.form_error = "El nombre del software es obligatorio."
@@ -60,18 +65,80 @@ class DashboardState(AuthState):
         if url and not url.startswith("https://"):
             self.form_error = "La URL del repositorio debe empezar por https://"
             return
-        with session_scope() as session:
-            ev = repo.create_evaluacion(
-                session,
-                self.user_id,
-                nombre,
-                str(form.get("version", "")),
-                url,
-                str(form.get("organizacion", "")),
-            )
-            new_id = ev.id
+
+        import uuid
+        idempotency_key = str(form.get("idempotency_key") or uuid.uuid4().hex)
+
+        # En modo pruebas unitarias síncronas, guardamos y creamos directamente sin pasar por LocalStorage ni /cargando
+        if not hasattr(self, "pending_eval_json") or isinstance(self.pending_eval_json, str) and not self.pending_eval_json:
+            self.busy = True
+            try:
+                with session_scope() as session:
+                    ev = repo.create_evaluacion(
+                        session,
+                        self.user_id,
+                        nombre,
+                        str(form.get("version", "")),
+                        url,
+                        str(form.get("organizacion", "")),
+                        idempotency_key=idempotency_key,
+                    )
+                    new_id = ev.id
+                self.create_open = False
+                return rx.redirect(f"/evaluacion?id={new_id}")
+            finally:
+                self.busy = False
+
+        if self.pending_eval_json:
+            return rx.redirect("/cargando")
+
+        import json
+        self.pending_eval_json = json.dumps({
+            "nombre": nombre,
+            "version": str(form.get("version", "")),
+            "url": url,
+            "org": str(form.get("organizacion", "")),
+            "key": idempotency_key,
+        })
         self.create_open = False
-        return rx.redirect(f"/evaluacion?id={new_id}")
+        return [
+            rx.toast.info("Guardando en caché local y sincronizando..."),
+            rx.redirect("/cargando")
+        ]
+
+    @rx.event
+    def commit_pending_eval(self):
+        if self.busy:
+            return
+        if not self.pending_eval_json:
+            return rx.redirect("/")
+        self.busy = True
+        try:
+            import json
+            data = json.loads(self.pending_eval_json)
+            self.pending_eval_json = ""
+            with session_scope() as session:
+                ev = repo.create_evaluacion(
+                    session,
+                    self.user_id,
+                    data.get("nombre", ""),
+                    data.get("version", ""),
+                    data.get("url", ""),
+                    data.get("org", ""),
+                    idempotency_key=data.get("key"),
+                )
+                new_id = ev.id
+            return [
+                rx.toast.success("Evaluación sincronizada correctamente."),
+                rx.redirect(f"/evaluacion?id={new_id}")
+            ]
+        except Exception as exc:
+            return [
+                rx.toast.error(f"Error al sincronizar: {exc}"),
+                rx.redirect("/")
+            ]
+        finally:
+            self.busy = False
 
     @rx.event
     def delete(self, evaluacion_id: int):

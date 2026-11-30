@@ -23,6 +23,13 @@ def get_engine(url: str | None = None) -> sa.Engine:
             dbapi_conn.execute("PRAGMA foreign_keys=ON")
 
         return engine
+
+    kwargs.update({
+        "pool_size": 5,
+        "max_overflow": 10,
+        "pool_recycle": 1800,
+        "connect_args": {"connect_timeout": 10},
+    })
     return create_engine(url, **kwargs)
 
 

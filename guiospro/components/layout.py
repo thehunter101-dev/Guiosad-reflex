@@ -16,10 +16,13 @@ def eyebrow(text, muted: bool = False, **props) -> rx.Component:
     return rx.text(text, class_name="g-eyebrow-muted" if muted else "g-eyebrow", as_="span", **props)
 
 
-def card(*children: rx.Component, padded: bool = True, float_: bool = False, **props) -> rx.Component:
+def card(*children: rx.Component, padded: bool = True, float_: bool = False,
+         compact: bool = False, **props) -> rx.Component:
     cls = "g-card-float" if float_ else "g-card"
     if padded:
         cls += " g-card-pad"
+    if compact:
+        cls += " g-gap-3"
     extra = props.pop("class_name", "")
     return rx.box(*children, class_name=f"{cls} {extra}".strip(), **props)
 
@@ -35,8 +38,8 @@ def tip(title: str, text: str, icon: str = "sparkles") -> rx.Component:
                   border="1px solid var(--g-outline-variant)"),
         rx.text(title, class_name="g-label"),
         rx.text(text, class_name="g-body-sm"),
-        spacing="1",
-        class_name="g-tip",
+        spacing="0",
+        class_name="g-tip g-gap-3",
         width="100%",
     )
 
@@ -113,6 +116,7 @@ def header() -> rx.Component:
                 rx.fragment(
                     _nav_link("Calibración", "/calibracion", "library"),
                     _nav_link("Catálogo", "/catalogo", "list-tree"),
+                    _nav_link("Usuarios", "/usuarios", "users"),
                 ),
             ),
             spacing="1",

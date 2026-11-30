@@ -1,0 +1,13 @@
+:80 {
+    encode gzip
+    @backend {
+             path /ping /_event* /_upload*
+    }
+    reverse_proxy @backend backend:8000
+
+    root * /srv
+    route {
+          try_files {path} {path}/ /index.html
+          file_server
+    }
+}
