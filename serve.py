@@ -9,6 +9,10 @@ import os
 # Asegurar modo producción antes de cargar módulos de Reflex
 os.environ.setdefault("REFLEX_ENV_MODE", "prod")
 
+# El frontend ya fue compilado y exportado durante el build Docker.
+# Evita que Reflex intente recompilar e invocar bun/npm al arrancar en runtime.
+os.environ["REFLEX_SKIP_COMPILE"] = "true"
+
 from reflex.config import get_config  # noqa: E402
 from reflex.utils.exec import run_backend_prod  # noqa: E402
 
