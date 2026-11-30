@@ -1,0 +1,28 @@
+"""Punto de entrada de un solo servicio en producción.
+
+Ejecuta el backend Reflex con el frontend precompilado montado en la misma raíz,
+sirviendo todo (API, WebSockets y activos estáticos) en un solo puerto HTTP.
+"""
+
+import os
+
+# Asegurar modo producción antes de cargar módulos de Reflex
+os.environ.setdefault("REFLEX_ENV_MODE", "prod")
+
+from reflex.config import get_config  # noqa: E402
+from reflex.utils.exec import run_backend_prod  # noqa: E402
+
+
+def main() -> None:
+    host = os.getenv("HOST", "0.0.0.0")
+    port = int(os.getenv("PORT", "8000"))
+    run_backend_prod(
+        host,
+        port,
+        get_config().loglevel.subprocess_level(),
+        mount_frontend_compiled_app=True,
+    )
+
+
+if __name__ == "__main__":
+    main()

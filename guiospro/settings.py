@@ -16,6 +16,10 @@ class Settings(BaseSettings):
     # Base de datos
     database_url: str = "sqlite:///guiosad.db"
     test_database_url: str = ""
+    db_pool_size: int = 5
+    db_max_overflow: int = 3
+    db_pool_recycle: int = 1800
+    db_connect_timeout: int = 10
 
     # Autenticación
     auth_secret_key: str = ""

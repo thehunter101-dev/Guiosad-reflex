@@ -6,3 +6,13 @@ __pycache__/
 *.db
 .git/
 .env
+.env.*
+.states/
+uploaded_files/
+tests/
+.pytest_cache/
+docs/
+stitch_figma_website_clone/
+PLAN.md
+resumen.md
+skill.md

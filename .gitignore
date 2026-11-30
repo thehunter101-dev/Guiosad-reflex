@@ -7,4 +7,4 @@ assets/external/
 .venv/
 .pytest_cache/
 .env
-.env.example
+

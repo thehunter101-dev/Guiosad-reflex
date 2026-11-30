@@ -24,11 +24,12 @@ def get_engine(url: str | None = None) -> sa.Engine:
 
         return engine
 
+    settings = get_settings()
     kwargs.update({
-        "pool_size": 5,
-        "max_overflow": 10,
-        "pool_recycle": 1800,
-        "connect_args": {"connect_timeout": 10},
+        "pool_size": settings.db_pool_size,
+        "max_overflow": settings.db_max_overflow,
+        "pool_recycle": settings.db_pool_recycle,
+        "connect_args": {"connect_timeout": settings.db_connect_timeout},
     })
     return create_engine(url, **kwargs)
 
